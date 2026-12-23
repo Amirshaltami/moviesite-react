@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/moviesite-react/static/css/main.c3b7d3dd.css",
+    "main.js": "/moviesite-react/static/js/main.677f0430.js",
+    "static/js/453.dee6ce7b.chunk.js": "/moviesite-react/static/js/453.dee6ce7b.chunk.js",
+    "static/media/bg-movie-blur.png": "/moviesite-react/static/media/bg-movie-blur.58a52473d0ca6d00f9db.png",
+    "index.html": "/moviesite-react/index.html",
+    "main.c3b7d3dd.css.map": "/moviesite-react/static/css/main.c3b7d3dd.css.map",
+    "main.677f0430.js.map": "/moviesite-react/static/js/main.677f0430.js.map",
+    "453.dee6ce7b.chunk.js.map": "/moviesite-react/static/js/453.dee6ce7b.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c3b7d3dd.css",
+    "static/js/main.677f0430.js"
+  ]
+}
