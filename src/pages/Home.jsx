@@ -1,24 +1,22 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import MovieCard from "../components/MovieCard";
 
 function Home({ searchQuery }) {
   const [movies, setMovies] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [sortOrder, setSortOrder] = useState("default");
-
-  const apiKey = process.env.REACT_APP_OMDB_API_KEY;
+  const [sortOrder, setSortOrder] = useState("");
 
   useEffect(() => {
-    const query = (searchQuery || "").trim() || "Batman";
+    const query = searchQuery?.trim() || "batman";
 
     async function fetchMovies() {
       setLoading(true);
       setError("");
-
       try {
+        const apiKey = process.env.REACT_APP_OMDB_API_KEY;
         const response = await fetch(
-          `https://www.omdbapi.com/?apikey=${apiKey}&s=${encodeURIComponent(query)}&type=movie`
+          `https://www.omdbapi.com/?apikey=${apiKey}&s=${encodeURIComponent(query)}`
         );
         const data = await response.json();
 
@@ -29,67 +27,56 @@ function Home({ searchQuery }) {
           setError(data.Error || "No movies found.");
         }
       } catch (err) {
-        setError("Something went wrong fetching movies.");
-        setMovies([]);
+        setError("Failed to fetch movies. Please try again.");
       } finally {
         setLoading(false);
       }
     }
 
     fetchMovies();
-  }, [searchQuery, apiKey]);
+  }, [searchQuery]);
 
   const sortedMovies = [...movies].sort((a, b) => {
-    if (sortOrder === "newest") return parseInt(b.Year) - parseInt(a.Year);
-    if (sortOrder === "oldest") return parseInt(a.Year) - parseInt(b.Year);
-    if (sortOrder === "az") return a.Title.localeCompare(b.Title);
+    const yearA = parseInt(a.Year, 10) || 0;
+    const yearB = parseInt(b.Year, 10) || 0;
+    if (sortOrder === "OLDEST_TO_NEWEST") return yearA - yearB;
+    if (sortOrder === "NEWEST_TO_OLDEST") return yearB - yearA;
     return 0;
   });
 
   return (
-    <section className="home">
-      <div className="controls">
-        <h2>
+    <div className="movies__container">
+      <div className="movies__header">
+        <h2 className="movies__title">
           {searchQuery ? `Results for "${searchQuery}"` : "Featured Movies"}
         </h2>
-
-        <div>
-          <label htmlFor="sortSelect">Sort by:</label>
-          <select
-            id="sortSelect"
-            value={sortOrder}
-            onChange={(e) => setSortOrder(e.target.value)}
-          >
-            <option value="default">Default</option>
-            <option value="newest">Year: Newest First</option>
-            <option value="oldest">Year: Oldest First</option>
-            <option value="az">Title: A–Z</option>
-          </select>
-        </div>
+        <select
+          className="movies__sort"
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+        >
+          <option value="">Sort by Year</option>
+          <option value="NEWEST_TO_OLDEST">Newest to Oldest</option>
+          <option value="OLDEST_TO_NEWEST">Oldest to Newest</option>
+        </select>
       </div>
 
-      {loading && (
-        <div className="movies-grid">
-          {new Array(8).fill(0).map((_, index) => (
-            <div className="movie-card--skeleton" key={index}>
-              <div className="movie-card__img--skeleton"></div>
-              <div className="movie-card__title--skeleton"></div>
-              <div className="movie-card__year--skeleton"></div>
-            </div>
+      {loading ? (
+        <div className="movies__list">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div key={index} className="movie-card--skeleton" />
           ))}
         </div>
-      )}
-
-      {error && <p>{error}</p>}
-
-      {!loading && !error && (
-        <div className="movies-grid">
+      ) : error ? (
+        <p className="movies__error">{error}</p>
+      ) : (
+        <div className="movies__list">
           {sortedMovies.map((movie) => (
             <MovieCard key={movie.imdbID} movie={movie} />
           ))}
         </div>
       )}
-    </section>
+    </div>
   );
 }
 
