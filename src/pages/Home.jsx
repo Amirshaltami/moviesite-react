@@ -45,13 +45,13 @@ function Home({ searchQuery }) {
   });
 
   return (
-    <div className="movies__container">
-      <div className="movies__header">
-        <h2 className="movies__title">
+    <>
+      <div className="controls">
+        <h2>
           {searchQuery ? `Results for "${searchQuery}"` : "Featured Movies"}
         </h2>
         <select
-          className="movies__sort"
+          id="sortSelect"
           value={sortOrder}
           onChange={(e) => setSortOrder(e.target.value)}
         >
@@ -62,21 +62,25 @@ function Home({ searchQuery }) {
       </div>
 
       {loading ? (
-        <div className="movies__list">
+        <div className="movies-grid">
           {Array.from({ length: 6 }).map((_, index) => (
-            <div key={index} className="movie-card--skeleton" />
+            <div key={index} className="movie-card--skeleton">
+              <div className="movie-card__img--skeleton" />
+              <div className="movie-card__title--skeleton" />
+              <div className="movie-card__year--skeleton" />
+            </div>
           ))}
         </div>
       ) : error ? (
-        <p className="movies__error">{error}</p>
+        <p style={{ maxWidth: "1200px", margin: "0 auto" }}>{error}</p>
       ) : (
-        <div className="movies__list">
+        <div className="movies-grid">
           {sortedMovies.map((movie) => (
             <MovieCard key={movie.imdbID} movie={movie} />
           ))}
         </div>
       )}
-    </div>
+    </>
   );
 }
 
