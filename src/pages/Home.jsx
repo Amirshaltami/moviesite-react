@@ -37,10 +37,14 @@ function Home({ searchQuery }) {
   }, [searchQuery]);
 
   const sortedMovies = [...movies].sort((a, b) => {
+    if (sortOrder === "A_TO_Z") return a.Title.localeCompare(b.Title);
+    if (sortOrder === "Z_TO_A") return b.Title.localeCompare(a.Title);
+
     const yearA = parseInt(a.Year, 10) || 0;
     const yearB = parseInt(b.Year, 10) || 0;
-    if (sortOrder === "OLDEST_TO_NEWEST") return yearA - yearB;
     if (sortOrder === "NEWEST_TO_OLDEST") return yearB - yearA;
+    if (sortOrder === "OLDEST_TO_NEWEST") return yearA - yearB;
+
     return 0;
   });
 
@@ -55,7 +59,9 @@ function Home({ searchQuery }) {
           value={sortOrder}
           onChange={(e) => setSortOrder(e.target.value)}
         >
-          <option value="">Sort by Year</option>
+          <option value="">Default</option>
+          <option value="A_TO_Z">A - Z</option>
+          <option value="Z_TO_A">Z - A</option>
           <option value="NEWEST_TO_OLDEST">Newest to Oldest</option>
           <option value="OLDEST_TO_NEWEST">Oldest to Newest</option>
         </select>
