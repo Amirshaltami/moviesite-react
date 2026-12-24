@@ -295,7 +295,7 @@ footer {
   background-color: rgba(255, 255, 255, 0.5);
   padding: 32px;
   border-radius: 12px;
-  box-shadow: 4px 4px 20px rgb(0, 0,0, 0.1);
+  box-shadow: 4px 4px 20px rgb(0, 0, 0, 0.1);
 }
 
 .movie-details__back {
@@ -495,7 +495,7 @@ footer {
     grid-template-columns: 1fr;
     gap: 30px;
   }
-  
+
   .movie-details__poster--wrapper {
     max-width: 300px;
     margin: 0 auto;
